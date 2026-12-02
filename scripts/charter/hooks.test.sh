@@ -16,6 +16,7 @@ probe "clean edit passes"          0 scripts/charter/check-banned-tokens.sh '{"t
 probe "allow marker passes"        0 scripts/charter/check-banned-tokens.sh '{"tool_name":"Edit","tool_input":{"file_path":"src/payout.py","new_string":"print(x)  # charter:allow"}}'
 probe "bad commit subject refused" 2 scripts/charter/check-commit-msg.sh  '{"tool_input":{"command":"git commit -m \"stuff\""}}'
 probe "attribution refused"        2 scripts/charter/check-commit-msg.sh  '{"tool_input":{"command":"git commit -m \"fix: x\" -m \"Co-Authored-By: Claude <noreply@anthropic.com>\""}}'
+probe "-am form refused"          2 scripts/charter/check-commit-msg.sh  '{"tool_input":{"command":"git commit -am \"added fee\""}}'
 probe "good commit passes"         0 scripts/charter/check-commit-msg.sh  '{"tool_input":{"command":"git commit -m \"fix(payout): keep remainder\""}}'
 
 ctx=$(printf '%s' '{"session_id":"t","tool_input":{"file_path":"'"$PWD"'/src/payout.py"}}' | bash scripts/charter/load-feature-docs.sh)

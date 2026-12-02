@@ -5,7 +5,7 @@ set -uo pipefail
 [ "${CHARTER_BYPASS:-0}" = "1" ] && exit 0
 
 cmd=$(jq -r '.tool_input.command // empty')
-grep -qE '(^|[;&|[:space:]])git[[:space:]]+commit[[:space:]].*-m' <<<"$cmd" || exit 0
+grep -qE '(^|[;&|[:space:]])git[[:space:]]+commit[[:space:]].*-[a-zA-Z]*m' <<<"$cmd" || exit 0
 
 if grep -qiE 'co-authored-by:.*(claude|anthropic|noreply@)' <<<"$cmd"; then
   echo "charter: refused commit. AI attribution trailer found. See .claude/rules/commits.md." >&2
@@ -13,7 +13,7 @@ if grep -qiE 'co-authored-by:.*(claude|anthropic|noreply@)' <<<"$cmd"; then
 fi
 
 # ponytail: parses the first -m "..." or -m '...' only. Unparseable forms pass (fail open).
-subject=$(sed -nE "s/.*-m[[:space:]]+[\"']([^\"']*).*/\1/p" <<<"$cmd" | head -1)
+subject=$(sed -nE "s/.*-[a-zA-Z]*m[[:space:]]+[\"']([^\"']*).*/\1/p" <<<"$cmd" | head -1)
 [ -z "$subject" ] && exit 0
 
 re='^(feat|fix|refactor|test|docs|chore)(\([a-z0-9._-]+\))?!?: .+'
