@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Git pre-commit hook. The only gate on the commit path. Installed by `make install-hooks`.
+set -euo pipefail
+if [ "${CHARTER_BYPASS:-0}" = "1" ]; then echo "charter: pre-commit bypassed" >&2; exit 0; fi
+
+# Prose-only diffs skip the gate.
+code=$(git diff --cached --name-only | grep -vE '\.md$' || true)
+[ -z "$code" ] && { echo "charter: prose-only diff, gate skipped" >&2; exit 0; }
+
+exec make pre-commit

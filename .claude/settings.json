@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": ["Bash(make *)", "Bash(git *)", "Bash(ls *)", "Bash(grep *)"],
+    "deny": ["Bash(python *)", "Bash(python3 *)", "Bash(pip *)"]
+  },
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "", "hooks": [{ "type": "command", "command": "bash scripts/charter/session-start.sh", "timeout": 5 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Read|Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "bash scripts/charter/load-feature-docs.sh", "timeout": 5 }] },
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [{ "type": "command", "command": "bash scripts/charter/check-banned-tokens.sh", "timeout": 5 }] },
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "bash scripts/charter/check-commit-msg.sh", "timeout": 5 }] }
+    ],
+    "Stop": [
+      { "matcher": "", "hooks": [{ "type": "command", "command": "bash scripts/charter/stop-hook.sh", "timeout": 120 }] }
+    ]
+  }
+}
